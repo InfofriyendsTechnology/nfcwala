@@ -5,13 +5,14 @@ function Hero() {
         <div className="hero__content">
           <div className="hero__text">
             <h1 className="hero__title" id="hero-title">
-              The Future of 
-              <span className="hero__title-accent"> Networking</span>
-              {' '}is Here
+              Premium NFC Business Cards - The Future of 
+              <span className="hero__title-accent"> Digital Networking</span>
+              {' '}in India
             </h1>
             <p className="hero__subtitle">
-              Transform your professional connections with premium NFC business cards. 
-              Share your contact details, portfolio, and social media instantly with just a tap.
+              Transform your professional connections with premium NFC smart business cards. 
+              Share your contact details, portfolio, social media, and digital profile instantly with just a tap. 
+              Eco-friendly, customizable, and perfect for modern professionals.
             </p>
             <div className="hero__actions">
               <a href="#contact" className="btn btn--primary btn--large">
@@ -40,7 +41,14 @@ function Hero() {
           </div>
           <div className="hero__visual">
             <div className="hero__card-container" data-parallax="0.3">
-              <img src="/src/assets/nfc-card-mockup.png" alt="Premium NFC business card with sleek black design" className="hero__card" />
+              <img 
+                src="/src/assets/nfc-card-mockup.png" 
+                alt="Premium NFC business card India - Smart digital contactless card with sleek black design, wireless NFC chip technology for instant contact sharing" 
+                className="hero__card"
+                loading="eager"
+                width="600"
+                height="400"
+              />
               <div className="hero__glow" aria-hidden="true"></div>
             </div>
           </div>

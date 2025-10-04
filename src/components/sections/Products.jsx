@@ -1,44 +1,44 @@
 function Products() {
   const products = [
     {
-      name: 'Classic Black',
+      name: 'Classic Black NFC Card',
       image: '/src/assets/card-classic-black.png',
       price: '999',
       originalPrice: '1299',
       features: [
-        'Premium matte finish',
-        'Wireless NFC chip',
-        'Custom QR code',
-        'Free digital profile'
+        'Premium matte finish NFC card',
+        'Wireless NFC chip technology',
+        'Custom QR code & branding',
+        'Free digital profile setup'
       ],
       delay: '100',
       featured: false
     },
     {
-      name: 'Metallic Pro',
+      name: 'Metallic Pro NFC Card',
       image: '/src/assets/card-metallic-pro.png',
       price: '1499',
       originalPrice: '1999',
       features: [
-        'Brushed metal finish',
-        'Advanced NFC chip',
-        'Custom design & colors',
-        'Premium digital profile',
-        'Analytics dashboard'
+        'Brushed metal premium finish',
+        'Advanced NFC chip with extended range',
+        'Fully custom design & colors',
+        'Premium digital profile with analytics',
+        'Real-time analytics dashboard'
       ],
       delay: '200',
       featured: true
     },
     {
-      name: 'Transparent Edge',
+      name: 'Transparent Edge NFC Card',
       image: '/src/assets/card-transparent.png',
       price: '1299',
       originalPrice: '1699',
       features: [
-        'Crystal clear edges',
-        'High-quality NFC chip',
-        'LED accent lighting',
-        'Premium packaging'
+        'Crystal clear transparent edges',
+        'High-quality NFC chip technology',
+        'LED accent lighting effect',
+        'Premium gift packaging included'
       ],
       delay: '300',
       featured: false
@@ -49,9 +49,10 @@ function Products() {
     <section className="products" id="products" aria-labelledby="products-title">
       <div className="products__container">
         <header className="products__header">
-          <h2 className="products__title" id="products-title">Our Premium Collection</h2>
+          <h2 className="products__title" id="products-title">Buy Premium NFC Business Cards Online - Best Prices India</h2>
           <p className="products__subtitle">
-            Choose from our carefully crafted selection of NFC business cards
+            Choose from our carefully crafted selection of NFC smart business cards. Metal, transparent, and classic designs available. 
+            Order now with fast delivery across India.
           </p>
         </header>
         <div className="products__grid">
@@ -68,7 +69,13 @@ function Products() {
                 </div>
               )}
               <div className="product-card__image">
-                <img src={product.image} alt={`${product.name} NFC Card`} loading="lazy" />
+                <img 
+                  src={product.image} 
+                  alt={`${product.name} - Premium NFC Business Card India with wireless chip technology and custom design`} 
+                  loading="lazy"
+                  width="400"
+                  height="250"
+                />
                 <div className="product-card__overlay">
                   <button className="product-card__demo-btn btn btn--secondary">
                     <i className="fas fa-eye" aria-hidden="true"></i>

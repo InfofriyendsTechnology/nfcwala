@@ -2,14 +2,14 @@ function Features() {
   const features = [
     {
       icon: 'fas fa-zap',
-      title: 'Instant Connection',
-      description: 'Share all your contact information instantly with a simple tap. No apps required.',
+      title: 'Instant NFC Contact Sharing',
+      description: 'Share all your contact information instantly with a simple tap using wireless NFC technology. No apps required, works with all smartphones.',
       delay: '100'
     },
     {
       icon: 'fas fa-palette',
-      title: 'Premium Design',
-      description: 'Sleek, modern cards that make a lasting impression with premium materials and finishes.',
+      title: 'Premium Custom Design Cards',
+      description: 'Sleek, modern NFC cards with metal, transparent, and matte finishes. Customizable designs that make a lasting professional impression.',
       delay: '200'
     },
     {
@@ -26,8 +26,8 @@ function Features() {
     },
     {
       icon: 'fas fa-leaf',
-      title: 'Eco-Friendly',
-      description: 'Reduce paper waste with reusable digital business cards that last forever.',
+      title: 'Eco-Friendly Digital Cards',
+      description: 'Reduce paper waste with reusable smart digital business cards that last forever. Sustainable networking solution for the environment.',
       delay: '500'
     },
     {
@@ -42,9 +42,10 @@ function Features() {
     <section className="features" id="features" aria-labelledby="features-title">
       <div className="features__container">
         <header className="features__header">
-          <h2 className="features__title" id="features-title">Why Choose NFCWala?</h2>
+          <h2 className="features__title" id="features-title">Why Choose NFCWala NFC Business Cards?</h2>
           <p className="features__subtitle">
-            Experience the next generation of business networking with our cutting-edge NFC technology
+            Experience the next generation of digital business networking with our cutting-edge NFC smart card technology. 
+            Best NFC cards in India with premium features and 24/7 customer support.
           </p>
         </header>
         <div className="features__grid">
