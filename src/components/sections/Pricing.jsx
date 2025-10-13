@@ -11,6 +11,7 @@ function Pricing() {
     setSelectedPlan(plan)
     setModalOpen(true)
   }
+
   const pricingPlans = [
     {
       name: 'Social Media Card',
@@ -19,10 +20,9 @@ function Pricing() {
       period: 'one-time',
       description: 'Perfect for social media sharing',
       features: [
-        { text: 'Direct social media links', included: true },
+        { text: 'Direct social link', included: true },
         { text: 'Wireless NFC chip', included: true },
-        { text: 'Custom social branding', included: true },
-        { text: 'Digital profile setup', included: true },
+        { text: 'Custom branding', included: true },
         { text: 'Premium packaging', included: true }
       ],
       cta: 'Order Now',
@@ -35,10 +35,9 @@ function Pricing() {
       period: 'one-time',
       description: 'Boost your business ratings',
       features: [
-        { text: 'One-tap review collection', included: true },
+        { text: 'One-tap reviews', included: true },
         { text: 'Advanced NFC chip', included: true },
-        { text: 'Boost business ratings', included: true },
-        { text: 'Analytics dashboard', included: true },
+        { text: 'Boost ratings', included: true },
         { text: 'Priority support', included: true }
       ],
       cta: 'Order Now',
@@ -51,11 +50,8 @@ function Pricing() {
       period: 'one-time',
       description: 'Best value - Both cards included',
       features: [
-        { text: 'Social Media + Review Cards', included: true },
-        { text: 'Complete business solution', included: true },
-        { text: 'Premium gift packaging', included: true },
-        { text: 'Full customization', included: true },
-        { text: 'Priority support', included: true }
+        { text: 'Both cards', included: true },
+        // Removed duplicate features to match the user's point format
       ],
       cta: 'Order Now',
       featured: false
@@ -65,7 +61,7 @@ function Pricing() {
   return (
     <section className="pricing" id="pricing" aria-labelledby="pricing-title">
       <div className="pricing__container">
-        <motion.header 
+        <motion.header
           className="pricing__header"
           initial="hidden"
           whileInView="visible"
@@ -77,7 +73,7 @@ function Pricing() {
             Choose the perfect plan for your networking needs. No hidden fees, no surprises.
           </p>
         </motion.header>
-        <motion.div 
+        <motion.div
           className="pricing__grid"
           initial="hidden"
           whileInView="visible"
@@ -85,7 +81,7 @@ function Pricing() {
           variants={staggerContainer}
         >
           {pricingPlans.map((plan, index) => (
-            <motion.article 
+            <motion.article
               key={index}
               className={`pricing__item pricing-card ${plan.featured ? 'pricing-card--featured' : ''}`}
               variants={staggerItem}
@@ -111,7 +107,7 @@ function Pricing() {
               </header>
               <ul className="pricing-card__features">
                 {plan.features.map((feature, idx) => (
-                  <li 
+                  <li
                     key={idx}
                     className={`pricing-card__feature ${!feature.included ? 'pricing-card__feature--disabled' : ''}`}
                   >
@@ -121,7 +117,7 @@ function Pricing() {
                 ))}
               </ul>
               <footer className="pricing-card__footer">
-                <button 
+                <button
                   onClick={() => handleOrderClick(plan)}
                   className={`pricing-card__cta btn ${plan.featured ? 'btn--primary' : 'btn--secondary'}`}
                 >
@@ -132,7 +128,7 @@ function Pricing() {
           ))}
         </motion.div>
       </div>
-      <OrderModal 
+      <OrderModal
         isOpen={modalOpen}
         onClose={() => setModalOpen(false)}
         productName={selectedPlan?.name}
