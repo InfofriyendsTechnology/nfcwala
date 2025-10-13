@@ -45,8 +45,8 @@ function Pricing() {
     },
     {
       name: 'Combo Pack',
-      price: '2299',
-      originalPrice: '2699',
+      price: '1999',
+      originalPrice: '2599',
       period: 'one-time',
       description: 'Best value - Both cards included',
       features: [
