@@ -20,10 +20,10 @@ function Pricing() {
       period: 'one-time',
       description: 'Perfect for social media sharing',
       features: [
-        { text: 'Direct social link', included: true },
-        { text: 'Wireless NFC chip', included: true },
-        { text: 'Custom branding', included: true },
-        { text: 'Premium packaging', included: true }
+        { text: 'Share your profiles in one tap', included: true },
+        { text: 'Tap to connect instantly', included: true },
+        { text: 'Your own design & logo', included: true },
+        { text: 'Easy to use anytime', included: true }
       ],
       cta: 'Order Now',
       featured: false
@@ -35,23 +35,23 @@ function Pricing() {
       period: 'one-time',
       description: 'Boost your business ratings',
       features: [
-        { text: 'One-tap reviews', included: true },
-        { text: 'Advanced NFC chip', included: true },
-        { text: 'Boost ratings', included: true },
-        { text: 'Priority support', included: true }
+        { text: 'Get reviews in one tap', included: true },
+        { text: 'Easy feedback system', included: true },
+        { text: 'AI smart review feature', included: true },
+        { text: 'Quick support', included: true }
       ],
       cta: 'Order Now',
       featured: true
     },
     {
       name: 'Combo Pack',
-      price: '1999',
-      originalPrice: '2599',
+      price: '2299',
+      originalPrice: '2699',
       period: 'one-time',
       description: 'Best value - Both cards included',
       features: [
         { text: 'Both cards included', included: true },
-        { text: 'Full customization', included: true },
+        { text: 'Fully customizable', included: true },
         { text: 'Premium packaging', included: true },
         { text: 'Priority support', included: true }
       ],
