@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import logo from '../assets/logo.svg'
 
 function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
@@ -19,7 +20,7 @@ function Header() {
           {/* Logo */}
           <div className="header__logo">
             <Link to="/" className="header__logo-link" aria-label="NFCWala Home">
-              <img src="/src/assets/logo.svg" alt="NFCWala" className="header__logo-img" />
+              <img src={logo} alt="NFCWala" className="header__logo-img" />
               <span className="header__logo-text">NFCWala</span>
             </Link>
           </div>
