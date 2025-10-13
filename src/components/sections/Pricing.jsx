@@ -29,7 +29,7 @@ function Pricing() {
       featured: false
     },
     {
-      name: 'Google Review Card',
+      name: 'AI Google Review Card',
       price: '1799',
       originalPrice: '2299',
       period: 'one-time',
@@ -41,7 +41,8 @@ function Pricing() {
         { text: 'Quick support', included: true }
       ],
       cta: 'Order Now',
-      featured: true
+      featured: true,
+      special: true // Add a flag to identify this card for special styling
     },
     {
       name: 'Combo Pack',
@@ -83,18 +84,27 @@ function Pricing() {
           variants={staggerContainer}
         >
           {pricingPlans.map((plan, index) => (
-            <motion.article
+            <motion.article 
               key={index}
-              className={`pricing__item pricing-card ${plan.featured ? 'pricing-card--featured' : ''}`}
+              className={`pricing__item pricing-card ${plan.featured ? 'pricing-card--featured' : ''} ${plan.special ? 'pricing-card--special' : ''}`}
               variants={staggerItem}
             >
-              {plan.featured && (
+              {(plan.featured || plan.special) && (
                 <div className="pricing-card__badge">
-                  <span>Most Popular</span>
+                  <span>{plan.special ? 'AI Powered' : 'Most Popular'}</span>
                 </div>
               )}
               <header className="pricing-card__header">
-                <h3 className="pricing-card__name">{plan.name}</h3>
+                <h3 className="pricing-card__name">
+                  {plan.special ? (
+                    <>
+                      <i className="fas fa-robot" style={{ marginRight: '8px' }}></i>
+                      {plan.name}
+                    </>
+                  ) : (
+                    plan.name
+                  )}
+                </h3>
                 <div className="pricing-card__price">
                   {plan.originalPrice && (
                     <span className="pricing-card__original-price">₹{plan.originalPrice}</span>
