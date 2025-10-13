@@ -94,11 +94,11 @@
 
   // Special AI Card
   &--special {
-    border: 2px solid;
-    border-image: linear-gradient(135deg, #4285f4, #34a853, #fbbc05, #ea4335) 1;
+    border: 2px solid linear-gradient(135deg, #4285f4, #34a853, #fbbc05, #ea4335);
+    border-radius: 1rem;
     box-shadow: 0 0 20px rgba(66, 133, 244, 0.3);
     transform: scale(1.05);
-    border-radius: 1rem;
+
 
     @include respond-below('md') {
       transform: none;
@@ -132,8 +132,8 @@
     top: -12px;
     left: 50%;
     transform: translateX(-50%);
-    background: $color-accent-gradient;
-    color: #ffffff;
+    background: white;
+    color: #000000;
     padding: $space-xs $space-lg;
     border-radius: $radius-full;
     font-size: $font-size-xs;
