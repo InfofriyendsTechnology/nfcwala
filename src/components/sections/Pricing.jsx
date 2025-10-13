@@ -84,7 +84,7 @@ function Pricing() {
           variants={staggerContainer}
         >
           {pricingPlans.map((plan, index) => (
-            <motion.article 
+            <motion.article
               key={index}
               className={`pricing__item pricing-card ${plan.featured ? 'pricing-card--featured' : ''} ${plan.special ? 'pricing-card--special' : ''}`}
               variants={staggerItem}
