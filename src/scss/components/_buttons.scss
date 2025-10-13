@@ -10,7 +10,7 @@
   @include font-heading;
   @include flex-center;
   position: relative;
-  padding: $space-md $space-xl;
+  padding: $space-sm $space-xl;
   font-size: $font-size-base;
   font-weight: $font-weight-semibold;
   color: $color-primary;
@@ -59,8 +59,8 @@
 
 // Large
 .btn--large {
-  padding: $space-lg $space-2xl;
-  font-size: $font-size-lg;
+  padding: $space-md $space-2xl;
+  font-size: $font-size-base;
   gap: $space-sm;
 }
 
@@ -68,7 +68,7 @@
 .btn--secondary {
   @include font-heading;
   @include flex-center;
-  padding: $space-md $space-xl;
+  padding: $space-sm $space-xl;
   font-size: $font-size-base;
   font-weight: $font-weight-medium;
   color: $color-accent;

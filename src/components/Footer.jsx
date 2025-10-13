@@ -1,10 +1,12 @@
+import logo from '../assets/logo.svg'
+
 function Footer() {
   return (
     <footer className="footer" role="contentinfo">
       <div className="footer__container">
         <div className="footer__content">
           <div className="footer__brand">
-            <img src="/src/assets/logo.svg" alt="NFCWala" className="footer__logo" />
+            <img src={logo} alt="NFCWala" className="footer__logo" />
             <p className="footer__description">
               Transforming professional networking with premium NFC business cards and cutting-edge technology.
             </p>
