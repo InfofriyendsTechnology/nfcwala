@@ -67,3 +67,12 @@
 .zoom-in {
   animation: zoomIn $duration-normal ease-out;
 }
+
+// Overflow Prevention
+// -----------------------------------------------------------------------------
+// Prevent sections from causing horizontal scroll
+section {
+  overflow-x: hidden;
+  width: 100%;
+  position: relative;
+}

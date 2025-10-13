@@ -49,10 +49,10 @@ function Footer() {
         </div>
         <div className="footer__bottom">
           <p className="footer__copyright">
-            &copy; 2024 NFCWala. All rights reserved.
+            &copy; 2025 NFCWALA. All rights reserved.
           </p>
           <p className="footer__made-with">
-            Made with <i className="fas fa-heart" aria-hidden="true"></i> in India
+            Made with <i className="fas fa-heart" aria-hidden="true"></i> by Infofriyends Technology
           </p>
         </div>
       </div>

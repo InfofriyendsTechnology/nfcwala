@@ -11,7 +11,7 @@ export const fadeIn = {
 
 // Slide up animation
 export const slideUp = {
-  hidden: { opacity: 0, y: 60 },
+  hidden: { opacity: 0, y: 30 },
   visible: { 
     opacity: 1, 
     y: 0,
@@ -21,7 +21,7 @@ export const slideUp = {
 
 // Slide in from left
 export const slideInLeft = {
-  hidden: { opacity: 0, x: -60 },
+  hidden: { opacity: 0, x: -20 },
   visible: { 
     opacity: 1, 
     x: 0,
@@ -31,7 +31,7 @@ export const slideInLeft = {
 
 // Slide in from right
 export const slideInRight = {
-  hidden: { opacity: 0, x: 60 },
+  hidden: { opacity: 0, x: 20 },
   visible: { 
     opacity: 1, 
     x: 0,
