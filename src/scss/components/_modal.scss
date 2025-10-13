@@ -1,0 +1,158 @@
+// =============================================================================
+// ORDER MODAL
+// =============================================================================
+
+@use '../abstracts' as *;
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba($color-primary, 0.95);
+  backdrop-filter: blur(10px);
+  z-index: $z-modal-backdrop;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $space-lg;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.modal {
+  background: $color-primary-light;
+  border: 1px solid rgba($color-white, 0.1);
+  border-radius: $radius-xl;
+  max-width: 500px;
+  width: 100%;
+  padding: $space-2xl;
+  position: relative;
+  animation: slideInUp 0.3s ease-out;
+
+  &__close {
+    position: absolute;
+    top: $space-sm;
+    right: $space-sm;
+    background: transparent;
+    border: none;
+    color: $color-white;
+    font-size: $font-size-2xl;
+    cursor: pointer;
+    transition: all $transition-fast;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+
+    &:hover {
+      color: $color-accent;
+      transform: rotate(90deg);
+    }
+  }
+
+  &__header {
+    margin-bottom: $space-2xl;
+    text-align: center;
+  }
+
+  &__title {
+    @include font-heading;
+    font-size: $font-size-2xl;
+    font-weight: $font-weight-semibold;
+    color: $color-white;
+    margin-bottom: $space-sm;
+  }
+
+  &__price {
+    @include font-heading;
+    font-size: $font-size-4xl;
+    font-weight: $font-weight-bold;
+    color: $color-accent;
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: $space-lg;
+  }
+
+  &__form-group {
+    display: flex;
+    flex-direction: column;
+    gap: $space-sm;
+  }
+
+  &__label {
+    @include font-body;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    color: $color-gray-300;
+  }
+
+  &__input {
+    @include font-body;
+    padding: $space-md $space-lg;
+    background: rgba($color-white, 0.05);
+    border: 1px solid rgba($color-white, 0.1);
+    border-radius: $radius-lg;
+    color: $color-white;
+    font-size: $font-size-base;
+    transition: all $transition-normal;
+
+    &::placeholder {
+      color: $color-gray-500;
+    }
+
+    &:focus {
+      outline: none;
+      border-color: $color-accent;
+      background: rgba($color-white, 0.08);
+    }
+  }
+
+  &__buttons {
+    margin-top: $space-md;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $space-md;
+
+    @include respond-below('md') {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__submit {
+    width: 100%;
+    justify-content: center;
+    gap: $space-sm;
+    font-size: $font-size-base;
+    padding: $space-md $space-lg;
+
+    @include respond-below('md') {
+      font-size: $font-size-lg;
+    }
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

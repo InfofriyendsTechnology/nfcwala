@@ -1,0 +1,418 @@
+// =============================================================================
+// ALL SECTIONS - Features, Products, Pricing, Testimonials, Contact
+// =============================================================================
+
+@use '../abstracts' as *;
+
+// Features Section
+// -----------------------------------------------------------------------------
+.features {
+  @include section-padding;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  background: rgba($color-white, 0.03);
+  border-top: 1px solid rgba($color-white, 0.05);
+  border-bottom: 1px solid rgba($color-white, 0.05);
+
+  &__container {
+    @include container;
+  }
+
+  &__header {
+    text-align: center;
+    margin-bottom: $space-4xl;
+
+    @include respond-below('md') {
+      margin-bottom: $space-3xl;
+    }
+  }
+
+  &__title {
+    @include font-heading;
+    @include gradient-text;
+    font-size: $font-size-4xl;
+    font-weight: $font-weight-semibold;
+    line-height: $line-height-tight;
+    letter-spacing: -0.015em;
+    margin-bottom: $space-lg;
+  }
+
+  &__subtitle {
+    @include font-body;
+    font-size: $font-size-lg;
+    line-height: $line-height-relaxed;
+    color: $color-gray-300;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-xl;
+
+    @include respond-to('md') {
+      grid-template-columns: repeat(2, 1fr);
+      gap: $space-2xl;
+    }
+
+    @include respond-to('lg') {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  &__background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    opacity: 0.3;
+
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+    }
+
+    &::before {
+      top: 20%;
+      left: 10%;
+      background: radial-gradient(circle, $glow-primary 0%, transparent 70%);
+      animation: float 8s ease-in-out infinite;
+    }
+
+    &::after {
+      bottom: 20%;
+      right: 10%;
+      width: 150px;
+      height: 150px;
+      background: radial-gradient(circle, $glow-secondary 0%, transparent 70%);
+      animation: float 8s ease-in-out infinite reverse;
+    }
+  }
+}
+
+// Feature Card
+.feature-card {
+  background: $color-primary;
+  border: 1px solid rgba($color-white, 0.1);
+  border-radius: $radius-xl;
+  backdrop-filter: blur(20px);
+  padding: $space-2xl;
+  text-align: center;
+  transition: all $transition-normal;
+
+  &:hover {
+    background: $bg-card-hover;
+    border-color: $color-accent;
+    box-shadow: $shadow-glow;
+    transform: translateY(-8px) rotateX(5deg);
+
+    .feature-card__icon {
+      transform: scale(1.1) rotateY(360deg);
+    }
+  }
+
+  &__icon {
+    @include flex-center;
+    width: 80px;
+    height: 80px;
+    margin: 0 auto $space-lg;
+    background: $color-accent-gradient;
+    border-radius: 50%;
+    font-size: $font-size-2xl;
+    color: $color-primary;
+    box-shadow: 0 4px 20px rgba($color-white, 0.2);
+    transition: all $transition-normal;
+  }
+
+  &__title {
+    @include font-heading;
+    font-size: $font-size-xl;
+    font-weight: $font-weight-medium;
+    line-height: $line-height-snug;
+    margin-bottom: $space-md;
+    background: $color-accent-gradient-light;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  &__description {
+    @include font-body;
+    color: $color-gray-300;
+    line-height: $line-height-relaxed;
+  }
+
+  // Featured Card Style
+  &--featured {
+    position: relative;
+
+    &::after {
+      content: 'POPULAR';
+      position: absolute;
+      top: $space-md;
+      right: $space-md;
+      background: $color-accent-gradient;
+      color: $color-primary;
+      font-size: $font-size-xs;
+      font-weight: $font-weight-bold;
+      padding: $space-xs $space-md;
+      border-radius: $radius-full;
+      box-shadow: 0 2px 10px rgba($color-white, 0.3);
+    }
+  }
+}
+
+// Products Section
+// -----------------------------------------------------------------------------
+.products {
+  @include section-padding;
+  background: rgba($color-white, 0.02);
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, transparent 49%, $glow-primary 50%, transparent 51%);
+    opacity: 0.05;
+    pointer-events: none;
+  }
+
+  &__container {
+    @include container;
+  }
+
+  &__header {
+    text-align: center;
+    margin-bottom: $space-4xl;
+
+    @include respond-below('md') {
+      margin-bottom: $space-3xl;
+    }
+  }
+
+  &__title {
+    @include font-heading;
+    @include gradient-text;
+    font-size: $font-size-4xl;
+    font-weight: $font-weight-semibold;
+    line-height: $line-height-tight;
+    letter-spacing: -0.015em;
+    margin-bottom: $space-lg;
+  }
+
+  &__subtitle {
+    @include font-body;
+    font-size: $font-size-lg;
+    line-height: $line-height-relaxed;
+    color: $color-gray-300;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-2xl;
+
+    @include respond-to('md') {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include respond-to('lg') {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+}
+
+// Product Card
+.product-card {
+  background: $bg-card;
+  border: 1px solid rgba($color-white, 0.1);
+  border-radius: $radius-xl;
+  backdrop-filter: blur(20px);
+  position: relative;
+  overflow: hidden;
+  transition: all $transition-normal;
+
+  &:hover {
+    background: $bg-card-hover;
+    border-color: $color-accent;
+    box-shadow: $shadow-glow;
+    transform: translateY(-8px) rotateX(5deg);
+
+    .product-card__overlay {
+      opacity: 1;
+    }
+
+    .product-card__image img {
+      transform: scale(1.1);
+    }
+
+    .product-card__demo-btn {
+      transform: translateY(0);
+    }
+  }
+
+  &--featured {
+    border: 2px solid $color-accent;
+    box-shadow: $shadow-glow;
+
+    .product-card__badge {
+      display: block;
+    }
+  }
+
+  &__badge {
+    display: none;
+    position: absolute;
+    top: $space-md;
+    right: $space-md;
+    z-index: 3;
+    background: $color-accent-gradient;
+    color: $color-white;
+    padding: $space-xs $space-md;
+    border-radius: $radius-full;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-bold;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  &__image {
+    position: relative;
+    height: 250px;
+    overflow: hidden;
+    border-radius: $radius-lg;
+    margin-bottom: $space-lg;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform $transition-slow;
+    }
+  }
+
+  &__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba($color-primary, 0.8);
+    @include flex-center;
+    opacity: 0;
+    transition: opacity $transition-normal;
+  }
+
+  &__demo-btn {
+    transform: translateY(20px);
+    transition: transform $transition-normal;
+    gap: $space-sm;
+  }
+
+  &__content {
+    padding: $space-xl;
+    padding-top: 0;
+  }
+
+  &__title {
+    @include font-heading;
+    font-size: $font-size-xl;
+    font-weight: $font-weight-medium;
+    line-height: $line-height-snug;
+    margin-bottom: $space-md;
+    background: $color-accent-gradient-light;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  &__price {
+    @include flex-center;
+    gap: $space-sm;
+    margin-bottom: $space-lg;
+    justify-content: flex-start;
+
+    &-current {
+      @include font-heading;
+      font-size: $font-size-2xl;
+      font-weight: $font-weight-bold;
+      color: $color-white;
+    }
+
+    &-original {
+      @include font-body;
+      color: $color-gray-400;
+      text-decoration: line-through;
+    }
+  }
+
+  &__features {
+    @include reset-list;
+    margin-bottom: $space-xl;
+  }
+
+  &__feature {
+    @include flex-center;
+    @include font-body;
+    gap: $space-sm;
+    margin-bottom: $space-sm;
+    justify-content: flex-start;
+    font-size: $font-size-sm;
+    color: $color-gray-300;
+
+    i {
+      color: $color-white;
+      font-size: $font-size-xs;
+    }
+  }
+}
+
+// Pricing, Testimonials, Contact sections follow similar patterns
+// Due to length constraints, they would have similar nested BEM structure
+
+// Pricing Section
+.pricing {
+  @include section-padding;
+  
+  &__container {
+    @include container;
+  }
+  
+  // Add pricing-specific styles here
+}
+
+// Testimonials Section  
+.testimonials {
+  @include section-padding;
+  
+  &__container {
+    @include container;
+  }
+  
+  // Add testimonials-specific styles here
+}
+
+// Contact Section
+.contact {
+  @include section-padding;
+  
+  &__container {
+    @include container;
+  }
+  
+  // Add contact-specific styles here
+}

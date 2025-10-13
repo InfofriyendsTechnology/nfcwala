@@ -13,7 +13,7 @@ function Header() {
   }
 
   return (
-    <header className="header" role="banner">
+    <header className={`header ${mobileMenuOpen ? 'menu-open' : ''}`} role="banner">
       <nav className="header__nav" role="navigation" aria-label="Main navigation">
         <div className="header__container">
           {/* Logo */}
@@ -30,10 +30,7 @@ function Header() {
               <a href="#features" className="header__menu-link" role="menuitem">Features</a>
             </li>
             <li className="header__menu-item" role="none">
-              <a href="#products" className="header__menu-link" role="menuitem">Products</a>
-            </li>
-            <li className="header__menu-item" role="none">
-              <a href="#testimonials" className="header__menu-link" role="menuitem">Reviews</a>
+              <a href="#how-it-works" className="header__menu-link" role="menuitem">How It Works</a>
             </li>
             <li className="header__menu-item" role="none">
               <a href="#pricing" className="header__menu-link" role="menuitem">Pricing</a>
@@ -67,21 +64,24 @@ function Header() {
 
         {/* Mobile Menu */}
         <div 
-          className="header__mobile-menu" 
+          className={`header__mobile-menu ${mobileMenuOpen ? 'is-open' : ''}`}
           id="mobile-menu" 
           aria-hidden={!mobileMenuOpen}
-          style={{ display: mobileMenuOpen ? 'block' : 'none' }}
         >
+          <button 
+            className="header__mobile-close" 
+            onClick={closeMobileMenu}
+            aria-label="Close mobile menu"
+            style={{ display: 'flex', color: 'white' }}
+          >
+            <i className="fas fa-times" style={{ color: 'white' }}></i>
+          </button>
           <ul className="header__mobile-menu-list">
             <li><a href="#features" className="header__mobile-menu-link" onClick={closeMobileMenu}>Features</a></li>
-            <li><a href="#products" className="header__mobile-menu-link" onClick={closeMobileMenu}>Products</a></li>
-            <li><a href="#testimonials" className="header__mobile-menu-link" onClick={closeMobileMenu}>Reviews</a></li>
+            <li><a href="#how-it-works" className="header__mobile-menu-link" onClick={closeMobileMenu}>How It Works</a></li>
             <li><a href="#pricing" className="header__mobile-menu-link" onClick={closeMobileMenu}>Pricing</a></li>
             <li><a href="#contact" className="header__mobile-menu-link" onClick={closeMobileMenu}>Contact</a></li>
           </ul>
-          <div className="header__mobile-cta">
-            <a href="#contact" className="btn btn--primary" onClick={closeMobileMenu}>Order Now</a>
-          </div>
         </div>
       </nav>
     </header>

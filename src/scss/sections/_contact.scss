@@ -1,0 +1,188 @@
+// =============================================================================
+// CONTACT SECTION  
+// =============================================================================
+
+@use '../abstracts' as *;
+
+.contact {
+  @include section-padding;
+
+  &__container {
+    @include container;
+  }
+
+  &__content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-4xl;
+
+    @include respond-to('lg') {
+      grid-template-columns: 1fr 1fr;
+      gap: $space-5xl;
+    }
+  }
+
+  &__header {
+    margin-bottom: $space-2xl;
+  }
+
+  &__title {
+    @include font-heading;
+    @include gradient-text;
+    font-size: $font-size-4xl;
+    font-weight: $font-weight-semibold;
+    line-height: $line-height-tight;
+    letter-spacing: -0.015em;
+    margin-bottom: $space-lg;
+  }
+
+  &__subtitle {
+    @include font-body;
+    font-size: $font-size-lg;
+    line-height: $line-height-relaxed;
+    color: $color-gray-300;
+  }
+
+  &__details {
+    display: flex;
+    flex-direction: column;
+    gap: $space-xl;
+  }
+
+  &__detail {
+    @include flex-center;
+    gap: $space-lg;
+    align-items: flex-start;
+
+    &-icon {
+      @include flex-center;
+      width: 50px;
+      height: 50px;
+      background: $color-gray-800;
+      border: 2px solid $color-white;
+      border-radius: 50%;
+      font-size: $font-size-lg;
+      color: $color-white;
+      flex-shrink: 0;
+    }
+
+    &-content {
+      flex: 1;
+    }
+
+    &-title {
+      @include font-heading;
+      font-size: $font-size-xl;
+      font-weight: $font-weight-medium;
+      line-height: $line-height-snug;
+      margin-bottom: $space-xs;
+    }
+
+    &-text {
+      @include font-body;
+      color: $color-gray-300;
+    }
+  }
+
+  &__form {
+    background: $bg-card;
+    border: 1px solid rgba($color-white, 0.1);
+    border-radius: $radius-xl;
+    backdrop-filter: blur(20px);
+    padding: $space-2xl;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-lg;
+    transition: all $transition-normal;
+
+    @include respond-to('md') {
+      grid-template-columns: 1fr 1fr;
+      padding: $space-3xl;
+    }
+
+    &-group {
+      display: flex;
+      flex-direction: column;
+      gap: $space-sm;
+
+      &--full {
+        grid-column: 1 / -1;
+      }
+    }
+
+    &-label {
+      @include font-heading;
+      font-size: $font-size-sm;
+      font-weight: $font-weight-medium;
+      color: $color-white;
+      margin-bottom: $space-xs;
+    }
+
+    &-input,
+    &-select,
+    &-textarea {
+      @include font-body;
+      width: 100%;
+      padding: $space-md;
+      background: rgba($color-primary-light, 0.8);
+      border: 2px solid rgba($color-white, 0.1);
+      border-radius: $radius-md;
+      color: $color-white;
+      font-size: $font-size-base;
+      transition: all $transition-normal;
+
+      &:focus {
+        outline: none;
+        border-color: $color-accent;
+        background: rgba($color-primary-light, 0.95);
+        box-shadow: 0 0 0 3px rgba($color-accent, 0.1);
+      }
+
+      &::placeholder {
+        color: $color-gray-400;
+      }
+    }
+
+    &-select {
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23ffffff' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right $space-md center;
+      padding-right: $space-3xl;
+
+      option {
+        background: $color-primary;
+        color: $color-white;
+      }
+    }
+
+    &-textarea {
+      resize: vertical;
+      min-height: 120px;
+      font-family: inherit;
+    }
+
+    &-error {
+      @include font-body;
+      font-size: $font-size-xs;
+      color: #ef4444;
+      margin-top: $space-xs;
+    }
+
+    &-actions {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: center;
+      margin-top: $space-md;
+
+      @include respond-to('md') {
+        justify-content: flex-start;
+      }
+    }
+
+    &-submit {
+      min-width: 200px;
+    }
+  }
+}

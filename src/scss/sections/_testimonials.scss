@@ -1,0 +1,313 @@
+// =============================================================================
+// TESTIMONIALS SECTION
+// =============================================================================
+
+@use '../abstracts' as *;
+
+.testimonials {
+  @include section-padding;
+
+  &__container {
+    @include container;
+  }
+
+  &__header {
+    text-align: center;
+    margin-bottom: $space-4xl;
+
+    @include respond-below('md') {
+      margin-bottom: $space-3xl;
+    }
+  }
+
+  &__title {
+    @include font-heading;
+    @include gradient-text;
+    font-size: $font-size-4xl;
+    font-weight: $font-weight-semibold;
+    line-height: $line-height-tight;
+    letter-spacing: -0.015em;
+    margin-bottom: $space-lg;
+  }
+
+  &__subtitle {
+    @include font-body;
+    font-size: $font-size-lg;
+    line-height: $line-height-relaxed;
+    color: $color-gray-300;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  &__slider {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+
+    @include respond-below('md') {
+      max-width: 100%;
+      padding: 0 $space-md;
+    }
+  }
+
+  &__track {
+    display: flex;
+    transition: transform $transition-slow;
+    will-change: transform;
+  }
+
+  &__item {
+    min-width: 100%;
+    flex-shrink: 0;
+  }
+
+  &__controls {
+    @include flex-between;
+    align-items: center;
+    margin-top: $space-3xl;
+
+    @include respond-below('md') {
+      justify-content: center;
+      margin-top: $space-2xl;
+    }
+  }
+
+  &__control {
+    @include flex-center;
+    width: 48px;
+    height: 48px;
+    background: $bg-card-hover;
+    border: 2px solid rgba($color-white, 0.2);
+    border-radius: 50%;
+    color: $color-white;
+    font-size: $font-size-lg;
+    cursor: pointer;
+    transition: all $transition-normal;
+
+    &:hover {
+      background: $color-accent;
+      border-color: $color-accent;
+      color: $color-primary;
+      transform: scale(1.1);
+      box-shadow: 0 4px 12px rgba($color-white, 0.2);
+    }
+
+    &:active {
+      transform: scale(0.95);
+    }
+
+    @include respond-below('md') {
+      display: none;
+    }
+  }
+
+  &__dots {
+    @include flex-center;
+    gap: $space-md;
+
+    @include respond-below('md') {
+      gap: $space-sm;
+    }
+  }
+
+  &__dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid $color-gray-600;
+    background: transparent;
+    cursor: pointer;
+    position: relative;
+    transition: all $transition-normal;
+
+    @include respond-below('md') {
+      width: 12px;
+      height: 12px;
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: $color-accent;
+      opacity: 0;
+      transition: all $transition-normal;
+
+      @include respond-below('md') {
+        width: 4px;
+        height: 4px;
+      }
+    }
+
+    &--active,
+    &:hover {
+      border-color: $color-accent;
+      background: rgba($color-white, 0.1);
+      transform: scale(1.2);
+
+      &::after {
+        opacity: 1;
+      }
+    }
+
+    &:active {
+      transform: scale(1.1);
+    }
+  }
+}
+
+// Testimonial Card
+// -----------------------------------------------------------------------------
+.testimonial-card {
+  background: $bg-card;
+  border: 1px solid rgba($color-white, 0.1);
+  border-radius: $radius-xl;
+  backdrop-filter: blur(20px);
+  padding: $space-3xl $space-2xl;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  margin: 0 auto;
+  max-width: 700px;
+  transition: all $transition-normal;
+
+  @include respond-below('md') {
+    padding: $space-xl;
+    max-width: 100%;
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: $glow-gradient;
+    opacity: 0.3;
+    z-index: -1;
+  }
+
+  &__rating {
+    @include flex-center;
+    gap: $space-xs;
+    margin-bottom: $space-lg;
+
+    i {
+      color: #fbbf24;
+      font-size: $font-size-lg;
+      filter: drop-shadow(0 2px 4px rgba(251, 191, 36, 0.3));
+      transition: transform $transition-fast;
+
+      @include respond-below('md') {
+        font-size: $font-size-base;
+      }
+    }
+  }
+
+  &__quote {
+    @include font-body;
+    font-size: $font-size-lg;
+    font-weight: $font-weight-medium;
+    line-height: $line-height-relaxed;
+    color: $color-white;
+    font-style: italic;
+    margin-bottom: $space-xl;
+    position: relative;
+
+    @include respond-below('md') {
+      font-size: $font-size-base;
+      margin-bottom: $space-lg;
+    }
+
+    &::before {
+      content: '"';
+      font-size: $font-size-5xl;
+      color: $color-accent;
+      position: absolute;
+      top: -20px;
+      left: -10px;
+      opacity: 0.3;
+      font-weight: $font-weight-bold;
+
+      @include respond-below('md') {
+        font-size: $font-size-4xl;
+        top: -15px;
+        left: -5px;
+      }
+    }
+
+    &::after {
+      content: '"';
+      font-size: $font-size-5xl;
+      color: $color-accent;
+      position: absolute;
+      bottom: -35px;
+      right: -10px;
+      opacity: 0.3;
+      font-weight: $font-weight-bold;
+
+      @include respond-below('md') {
+        font-size: $font-size-4xl;
+        bottom: -25px;
+        right: -5px;
+      }
+    }
+  }
+
+  &__author {
+    @include flex-center;
+    gap: $space-md;
+
+    @include respond-below('md') {
+      gap: $space-sm;
+    }
+  }
+
+  &__avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 3px solid $color-accent;
+    object-fit: cover;
+    box-shadow: 0 4px 12px rgba($color-white, 0.1);
+
+    @include respond-below('md') {
+      width: 50px;
+      height: 50px;
+      border-width: 2px;
+    }
+  }
+
+  &__author-info {
+    text-align: center;
+  }
+
+  &__name {
+    @include font-heading;
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    color: $color-white;
+    display: block;
+    margin-bottom: $space-xs;
+
+    @include respond-below('md') {
+      font-size: $font-size-base;
+    }
+  }
+
+  &__title {
+    @include font-body;
+    font-size: $font-size-sm;
+    color: $color-gray-300;
+
+    @include respond-below('md') {
+      font-size: $font-size-xs;
+    }
+  }
+}

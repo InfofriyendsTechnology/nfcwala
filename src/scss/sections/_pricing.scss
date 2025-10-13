@@ -1,0 +1,212 @@
+// =============================================================================
+// PRICING SECTION
+// =============================================================================
+
+@use '../abstracts' as *;
+
+.pricing {
+  @include section-padding;
+  background: rgba($color-white, 0.02);
+
+  &__container {
+    @include container;
+  }
+
+  &__header {
+    text-align: center;
+    margin-bottom: $space-4xl;
+
+    @include respond-below('md') {
+      margin-bottom: $space-3xl;
+    }
+  }
+
+  &__title {
+    @include font-heading;
+    @include gradient-text;
+    font-size: $font-size-4xl;
+    font-weight: $font-weight-semibold;
+    line-height: $line-height-tight;
+    letter-spacing: -0.015em;
+    margin-bottom: $space-lg;
+  }
+
+  &__subtitle {
+    @include font-body;
+    font-size: $font-size-lg;
+    line-height: $line-height-relaxed;
+    color: $color-gray-300;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-xl;
+
+    @include respond-to('md') {
+      grid-template-columns: repeat(3, 1fr);
+      gap: $space-2xl;
+    }
+  }
+}
+
+// Pricing Card
+// -----------------------------------------------------------------------------
+.pricing-card {
+  background: $color-primary;
+  border: 1px solid rgba($color-white, 0.1);
+  border-radius: $radius-xl;
+  backdrop-filter: blur(20px);
+  padding: $space-2xl;
+  position: relative;
+  text-align: center;
+  transition: all $transition-normal;
+
+  &:hover {
+    transform: translateY(-8px);
+    box-shadow: $shadow-glow;
+  }
+
+  // Featured Card
+  &--featured {
+    border: 2px solid $color-accent;
+    box-shadow: $shadow-glow;
+    transform: scale(1.05);
+
+    @include respond-below('md') {
+      transform: none;
+    }
+
+    .pricing-card__badge {
+      display: block;
+    }
+
+    &:hover {
+      transform: scale(1.05) translateY(-8px);
+
+      @include respond-below('md') {
+        transform: translateY(-8px);
+      }
+    }
+  }
+
+  &__badge {
+    display: none;
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: $color-accent-gradient;
+    color: #000000;
+    padding: $space-xs $space-lg;
+    border-radius: $radius-full;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-bold;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+
+  &__header {
+    margin-bottom: $space-xl;
+  }
+
+  &__name {
+    @include font-heading;
+    font-size: $font-size-xl;
+    font-weight: $font-weight-medium;
+    line-height: $line-height-snug;
+    margin-bottom: $space-lg;
+  }
+
+  &__price {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: $space-xs;
+    margin-bottom: $space-md;
+  }
+
+  &__original-price {
+    @include font-body;
+    font-size: $font-size-lg;
+    color: $color-gray-500;
+    text-decoration: line-through;
+    font-weight: $font-weight-normal;
+  }
+
+  &__current-price {
+    display: flex;
+    align-items: baseline;
+    gap: $space-xs;
+  }
+
+  &__currency {
+    @include font-heading;
+    font-size: $font-size-xl;
+    font-weight: $font-weight-semibold;
+    color: $color-white;
+  }
+
+  &__amount {
+    @include font-heading;
+    font-size: $font-size-5xl;
+    font-weight: $font-weight-bold;
+    color: $color-white;
+    line-height: 1;
+  }
+
+  &__period {
+    @include font-body;
+    font-size: $font-size-sm;
+    color: $color-gray-400;
+  }
+
+  &__description {
+    @include font-body;
+    color: $color-gray-300;
+  }
+
+  &__features {
+    @include reset-list;
+    margin-bottom: $space-xl;
+    text-align: left;
+  }
+
+  &__feature {
+    @include flex-center;
+    @include font-body;
+    gap: $space-sm;
+    margin-bottom: $space-md;
+    justify-content: flex-start;
+    color: $color-gray-200;
+
+    i {
+      font-size: $font-size-sm;
+      flex-shrink: 0;
+
+      &.fa-check {
+        color: $color-white;
+      }
+
+      &.fa-times {
+        color: $color-gray-500;
+      }
+    }
+
+    &--disabled {
+      color: $color-gray-500;
+    }
+  }
+
+  &__footer {
+    text-align: center;
+  }
+
+  &__cta {
+    width: 100%;
+    justify-content: center;
+  }
+}

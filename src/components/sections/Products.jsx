@@ -1,14 +1,18 @@
+import whatsappImg from '../../assets/whatsapp.png'
+import googleImg from '../../assets/google.png'
+import facebookImg from '../../assets/facebook.png'
+
 function Products() {
   const products = [
     {
-      name: 'WhatsApp NFC Card',
-      image: '/src/assets/whatsapp.png',
-      price: '999',
-      originalPrice: '1299',
+      name: 'Social Media NFC Card',
+      image: whatsappImg,
+      price: '449',
+      originalPrice: '599',
       features: [
-        'Direct WhatsApp link on tap',
+        'Direct social media links on tap',
         'Wireless NFC chip technology',
-        'Custom WhatsApp branding',
+        'Custom social branding',
         'Free digital profile setup'
       ],
       delay: '100',
@@ -16,9 +20,9 @@ function Products() {
     },
     {
       name: 'Google Review NFC Card',
-      image: '/src/assets/google.png',
-      price: '1499',
-      originalPrice: '1999',
+      image: googleImg,
+      price: '2399',
+      originalPrice: '2999',
       features: [
         'One-tap Google Review collection',
         'Advanced NFC chip with extended range',
@@ -30,14 +34,14 @@ function Products() {
       featured: true
     },
     {
-      name: 'Facebook NFC Card',
-      image: '/src/assets/facebook.png',
-      price: '1299',
-      originalPrice: '1699',
+      name: 'Combo Pack (Both Cards)',
+      image: facebookImg,
+      price: '2749',
+      originalPrice: '3499',
       features: [
-        'Direct Facebook profile link',
-        'High-quality NFC chip technology',
-        'Instant social connection',
+        'Social Media + Google Review Cards',
+        'Best value combo package',
+        'Complete business solution',
         'Premium gift packaging included'
       ],
       delay: '300',

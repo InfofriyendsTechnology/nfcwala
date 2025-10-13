@@ -1,0 +1,118 @@
+// =============================================================================
+// BUTTONS
+// =============================================================================
+
+@use '../abstracts' as *;
+
+// Base Button
+// -----------------------------------------------------------------------------
+.btn {
+  @include font-heading;
+  @include flex-center;
+  position: relative;
+  padding: $space-md $space-xl;
+  font-size: $font-size-base;
+  font-weight: $font-weight-semibold;
+  color: $color-primary;
+  background: $color-accent-gradient;
+  border: 2px solid transparent;
+  border-radius: $radius-lg;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all $transition-normal;
+  text-decoration: none;
+
+  // Hover State
+  &:hover,
+  &:focus {
+    transform: scale(1.05);
+    box-shadow: $shadow-glow, inset 0 2px 4px rgba(0, 0, 0, 0.1);
+    border-color: $color-accent;
+  }
+
+  // Active State
+  &:active {
+    transform: scale(0.98);
+  }
+
+  // Focus State
+  &:focus-visible {
+    outline: 2px solid $color-accent;
+    outline-offset: 2px;
+  }
+
+  // Disabled State
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none !important;
+  }
+}
+
+// Button Modifiers
+// -----------------------------------------------------------------------------
+// Small
+.btn--small {
+  padding: $space-sm $space-lg;
+  font-size: $font-size-sm;
+}
+
+// Large
+.btn--large {
+  padding: $space-lg $space-2xl;
+  font-size: $font-size-lg;
+  gap: $space-sm;
+}
+
+// Secondary
+.btn--secondary {
+  @include font-heading;
+  @include flex-center;
+  padding: $space-md $space-xl;
+  font-size: $font-size-base;
+  font-weight: $font-weight-medium;
+  color: $color-accent;
+  background: transparent;
+  border: 2px solid $color-accent;
+  border-radius: $radius-lg;
+  cursor: pointer;
+  transition: all $transition-normal;
+  text-decoration: none;
+
+  &:hover,
+  &:focus {
+    background: $color-accent;
+    color: $color-primary;
+    transform: scale(1.05);
+    box-shadow: $shadow-glow;
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-accent;
+    outline-offset: 2px;
+  }
+}
+
+// Loading State
+.btn--loading {
+  color: transparent;
+  pointer-events: none;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    border: 2px solid $color-white;
+    border-top: 2px solid transparent;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    animation: rotate 1s linear infinite;
+  }
+}

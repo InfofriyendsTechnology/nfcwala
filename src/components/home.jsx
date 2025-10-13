@@ -1,5 +1,6 @@
 import Hero from './sections/Hero'
 import Features from './sections/Features'
+import HowItWorks from './sections/HowItWorks'
 import Pricing from './sections/Pricing'
 import Contact from './sections/Contact'
 
@@ -8,6 +9,7 @@ function Home() {
     <>
       <Hero />
       <Features />
+      <HowItWorks />
       <Pricing />
       <Contact />
     </>

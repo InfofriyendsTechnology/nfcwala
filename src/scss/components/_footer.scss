@@ -1,0 +1,149 @@
+// =============================================================================
+// FOOTER
+// =============================================================================
+
+@use '../abstracts' as *;
+
+.footer {
+  padding-top: $space-2xl;
+  padding-bottom: $space-xl;
+  background: rgba($color-primary-light, 0.5);
+  border-top: 1px solid rgba($color-white, 0.1);
+
+  @include respond-to('max-md') {
+    padding-top: $space-xl;
+    padding-bottom: $space-lg;
+  }
+
+  &__container {
+    @include container;
+  }
+
+  &__content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-3xl;
+    margin-bottom: $space-3xl;
+
+    @include respond-to('md') {
+      grid-template-columns: 1.5fr 1fr;
+      gap: $space-4xl;
+    }
+
+    @include respond-to('lg') {
+      grid-template-columns: 2fr 3fr;
+    }
+  }
+
+  &__brand {
+    // Brand section styles
+  }
+
+  &__logo {
+    width: 48px;
+    height: 48px;
+    margin-bottom: $space-lg;
+  }
+
+  &__description {
+    @include font-body;
+    color: $color-gray-300;
+    line-height: $line-height-relaxed;
+    margin-bottom: $space-xl;
+    max-width: 400px;
+  }
+
+  &__social {
+    display: flex;
+    gap: $space-md;
+
+    &-link {
+      @include flex-center;
+      width: 40px;
+      height: 40px;
+      background: $bg-card;
+      border: 1px solid rgba($color-white, 0.1);
+      border-radius: $radius-lg;
+      color: $color-white;
+      font-size: $font-size-lg;
+      transition: all $transition-normal;
+
+      &:hover {
+        background: $color-accent;
+        border-color: $color-accent;
+        color: $color-primary;
+        transform: translateY(-3px);
+        box-shadow: $shadow-glow;
+      }
+    }
+  }
+
+  &__nav {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: $space-2xl;
+
+    @include respond-to('md') {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    &-section {
+      // Nav section styles
+    }
+
+    &-title {
+      @include font-heading;
+      font-size: $font-size-lg;
+      font-weight: $font-weight-semibold;
+      color: $color-white;
+      margin-bottom: $space-lg;
+    }
+
+    &-list {
+      @include reset-list;
+      display: flex;
+      flex-direction: column;
+      gap: $space-sm;
+    }
+
+    &-link {
+      @include font-body;
+      font-size: $font-size-sm;
+      color: $color-gray-300;
+      transition: color $transition-fast;
+
+      &:hover {
+        color: $color-white;
+      }
+    }
+  }
+
+  &__bottom {
+    @include flex-between;
+    flex-direction: column;
+    gap: $space-md;
+    padding-top: $space-2xl;
+    border-top: 1px solid rgba($color-white, 0.1);
+
+    @include respond-to('md') {
+      flex-direction: row;
+    }
+  }
+
+  &__copyright,
+  &__made-with {
+    @include font-body;
+    font-size: $font-size-sm;
+    color: $color-gray-400;
+    text-align: center;
+
+    @include respond-to('md') {
+      text-align: left;
+    }
+
+    i {
+      color: $color-accent;
+      margin: 0 $space-xs;
+    }
+  }
+}

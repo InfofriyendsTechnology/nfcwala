@@ -1,47 +1,49 @@
+import { motion } from 'framer-motion'
 import SocialMediaSidebar from '../SocialMediaSidebar'
+import { slideUp, slideInLeft, slideInRight, staggerContainer, staggerItem } from '../../utils/animations'
 
 function Hero() {
   return (
     <section className="hero" id="hero" aria-labelledby="hero-title">
       <div className="hero__container">
-        <div className="hero__content">
+        <motion.div 
+          className="hero__content"
+          variants={staggerContainer}
+          initial="hidden"
+          animate="visible"
+        >
           <div className="hero__text">
-            <h1 className="hero__title" id="hero-title">
+            <motion.h1 
+              className="hero__title" 
+              id="hero-title"
+              variants={slideUp}
+            >
               The Future of 
               <span className="hero__title-accent"> Digital Networking</span>
-            </h1>
-            <p className="hero__subtitle">
+            </motion.h1>
+            <motion.p 
+              className="hero__subtitle"
+              variants={slideUp}
+            >
               Share everything instantly with just a tap. Premium NFC business cards for modern professionals.
-            </p>
-            <div className="hero__actions">
-              <a href="#contact" className="btn btn--primary btn--large">
+            </motion.p>
+            <motion.div 
+              className="hero__actions"
+              variants={slideUp}
+            >
+              <a href="#pricing" className="btn btn--primary btn--large">
                 <i className="fas fa-rocket" aria-hidden="true"></i>
                 Get Started
               </a>
-              <a href="#products" className="btn btn--secondary btn--large">
-                <i className="fas fa-play" aria-hidden="true"></i>
-                View Demo
-              </a>
-            </div>
-            <div className="hero__stats">
-              <div className="hero__stat">
-                <span className="hero__stat-number">10K+</span>
-                <span className="hero__stat-label">Happy Customers</span>
-              </div>
-              <div className="hero__stat">
-                <span className="hero__stat-number">99.9%</span>
-                <span className="hero__stat-label">Uptime</span>
-              </div>
-              <div className="hero__stat">
-                <span className="hero__stat-number">24/7</span>
-                <span className="hero__stat-label">Support</span>
-              </div>
-            </div>
+            </motion.div>
           </div>
-          <div className="hero__visual">
+          <motion.div 
+            className="hero__visual"
+            variants={slideInRight}
+          >
             <SocialMediaSidebar />
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       </div>
       <div className="hero__background" aria-hidden="true"></div>
     </section>

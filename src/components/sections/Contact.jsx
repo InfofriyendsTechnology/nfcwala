@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { motion } from 'framer-motion'
+import { slideUp, slideInLeft, slideInRight, viewport } from '../../utils/animations'
 
 function Contact() {
   const [formData, setFormData] = useState({
@@ -6,7 +8,6 @@ function Contact() {
     email: '',
     phone: '',
     product: '',
-    quantity: '1',
     message: ''
   })
 
@@ -64,7 +65,6 @@ function Contact() {
         email: '',
         phone: '',
         product: '',
-        quantity: '1',
         message: ''
       })
     }
@@ -74,7 +74,13 @@ function Contact() {
     <section className="contact" id="contact" aria-labelledby="contact-title">
       <div className="contact__container">
         <div className="contact__content">
-          <div className="contact__info">
+          <motion.div 
+            className="contact__info"
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewport}
+            variants={slideInLeft}
+          >
             <header className="contact__header">
               <h2 className="contact__title" id="contact-title">Ready to Transform Your Networking?</h2>
               <p className="contact__subtitle">
@@ -88,7 +94,7 @@ function Contact() {
                 </div>
                 <div className="contact__detail-content">
                   <h3 className="contact__detail-title">Call Us</h3>
-                  <p className="contact__detail-text">+91 98765 43210</p>
+                  <a href="tel:+918553535342" className="contact__detail-text">+91 8553535342</a>
                 </div>
               </div>
               <div className="contact__detail">
@@ -97,7 +103,7 @@ function Contact() {
                 </div>
                 <div className="contact__detail-content">
                   <h3 className="contact__detail-title">Email Us</h3>
-                  <p className="contact__detail-text">hello@nfcwala.com</p>
+                  <a href="mailto:nfcwala@gmail.com" className="contact__detail-text">nfcwala@gmail.com</a>
                 </div>
               </div>
               <div className="contact__detail">
@@ -110,8 +116,17 @@ function Contact() {
                 </div>
               </div>
             </div>
-          </div>
-          <form className="contact__form" id="contact-form" onSubmit={handleSubmit} noValidate>
+          </motion.div>
+          <motion.form 
+            className="contact__form" 
+            id="contact-form" 
+            onSubmit={handleSubmit} 
+            noValidate
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewport}
+            variants={slideInRight}
+          >
             <div className="contact__form-group">
               <label htmlFor="name" className="contact__form-label">Full Name *</label>
               <input 
@@ -168,27 +183,14 @@ function Contact() {
                 aria-describedby="product-error"
               >
                 <option value="">Select a product</option>
-                <option value="classic-black">Classic Black - ₹999</option>
-                <option value="metallic-pro">Metallic Pro - ₹1499</option>
-                <option value="transparent-edge">Transparent Edge - ₹1299</option>
-                <option value="custom">Custom Solution</option>
+                <option value="social-media-card">Social Media Card - ₹399</option>
+                <option value="google-review-card">Google Review Card - ₹1799</option>
+                <option value="combo-pack">Combo Pack - ₹2299</option>
+                <option value="custom">Custom Design</option>
               </select>
               {errors.product && (
                 <div className="contact__form-error" id="product-error" role="alert">{errors.product}</div>
               )}
-            </div>
-            <div className="contact__form-group">
-              <label htmlFor="quantity" className="contact__form-label">Quantity</label>
-              <input 
-                type="number" 
-                id="quantity" 
-                name="quantity" 
-                className="contact__form-input" 
-                min="1" 
-                max="100"
-                value={formData.quantity}
-                onChange={handleChange}
-              />
             </div>
             <div className="contact__form-group contact__form-group--full">
               <label htmlFor="message" className="contact__form-label">Message</label>
@@ -208,7 +210,7 @@ function Contact() {
                 Send Message
               </button>
             </div>
-          </form>
+          </motion.form>
         </div>
       </div>
     </section>

@@ -1,0 +1,69 @@
+// =============================================================================
+// UTILITIES
+// =============================================================================
+
+@use '../abstracts' as *;
+
+// Visibility
+// -----------------------------------------------------------------------------
+.visually-hidden {
+  @include visually-hidden;
+}
+
+// Text Alignment
+// -----------------------------------------------------------------------------
+.text-center {
+  text-align: center;
+}
+
+.text-left {
+  text-align: left;
+}
+
+.text-right {
+  text-align: right;
+}
+
+// Display
+// -----------------------------------------------------------------------------
+.d-none {
+  display: none !important;
+}
+
+.d-block {
+  display: block !important;
+}
+
+.d-flex {
+  display: flex !important;
+}
+
+// Flexbox
+// -----------------------------------------------------------------------------
+.justify-center {
+  justify-content: center;
+}
+
+.align-center {
+  align-items: center;
+}
+
+// Text Utilities
+// -----------------------------------------------------------------------------
+.text-truncate {
+  @include truncate;
+}
+
+// Animation Utilities
+// -----------------------------------------------------------------------------
+.fade-in {
+  @include fade-in;
+}
+
+.slide-up {
+  @include slide-up;
+}
+
+.zoom-in {
+  animation: zoomIn $duration-normal ease-out;
+}
