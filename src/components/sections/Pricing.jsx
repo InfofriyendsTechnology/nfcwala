@@ -50,8 +50,10 @@ function Pricing() {
       period: 'one-time',
       description: 'Best value - Both cards included',
       features: [
-        { text: 'Both cards', included: true },
-        // Removed duplicate features to match the user's point format
+        { text: 'Both cards included', included: true },
+        { text: 'Full customization', included: true },
+        { text: 'Premium packaging', included: true },
+        { text: 'Priority support', included: true }
       ],
       cta: 'Order Now',
       featured: false
