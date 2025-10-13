@@ -1,43 +1,43 @@
 function Products() {
   const products = [
     {
-      name: 'Classic Black NFC Card',
-      image: '/src/assets/card-classic-black.png',
+      name: 'WhatsApp NFC Card',
+      image: '/src/assets/whatsapp.png',
       price: '999',
       originalPrice: '1299',
       features: [
-        'Premium matte finish NFC card',
+        'Direct WhatsApp link on tap',
         'Wireless NFC chip technology',
-        'Custom QR code & branding',
+        'Custom WhatsApp branding',
         'Free digital profile setup'
       ],
       delay: '100',
       featured: false
     },
     {
-      name: 'Metallic Pro NFC Card',
-      image: '/src/assets/card-metallic-pro.png',
+      name: 'Google Review NFC Card',
+      image: '/src/assets/google.png',
       price: '1499',
       originalPrice: '1999',
       features: [
-        'Brushed metal premium finish',
+        'One-tap Google Review collection',
         'Advanced NFC chip with extended range',
-        'Fully custom design & colors',
+        'Boost your business ratings',
         'Premium digital profile with analytics',
-        'Real-time analytics dashboard'
+        'Real-time review dashboard'
       ],
       delay: '200',
       featured: true
     },
     {
-      name: 'Transparent Edge NFC Card',
-      image: '/src/assets/card-transparent.png',
+      name: 'Facebook NFC Card',
+      image: '/src/assets/facebook.png',
       price: '1299',
       originalPrice: '1699',
       features: [
-        'Crystal clear transparent edges',
+        'Direct Facebook profile link',
         'High-quality NFC chip technology',
-        'LED accent lighting effect',
+        'Instant social connection',
         'Premium gift packaging included'
       ],
       delay: '300',
